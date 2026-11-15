@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WordWise - Listening Game</title>
+
+    <link rel="stylesheet" href="Index.css">
+
+    <style>
+        /* =====================================
+           1. GENERAL
+        ===================================== */
+
+        .listen-container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h2 {
+            color: var(--text);
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: var(--text-light);
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* =====================================
+           2. START SCREEN
+        ===================================== */
+
+        .start-content {
+            text-align: center;
+        }
+
+        .start-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .start-content h3 {
+            font-size: 23px;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .start-content p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .start-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .info-card {
+            padding: 15px 8px;
+            background: var(--primary-light);
+            border-radius: 12px;
+        }
+
+        .info-card strong {
+            display: block;
+            font-size: 22px;
+            color: var(--primary);
+        }
+
+        .info-card span {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .support-warning {
+            margin-top: 20px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 14px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        /* =====================================
+           3. BUTTONS
+        ===================================== */
+
+        .main-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: var(--primary);
+            color: white;
+
+            font-size: 16px;
+            font-weight: 600;
+
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .main-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .main-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .secondary-btn {
+            padding: 12px 20px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .secondary-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .secondary-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .main-btn,
+        .secondary-btn,
+        .play-btn,
+        .mini-play-btn {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (hover: none) {
+            .main-btn:hover {
+                transform: none;
+                opacity: 1;
+            }
+        }
+
+        /* =====================================
+           4. GAME SCREEN
+        ===================================== */
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 9px;
+            background: var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--primary);
+            border-radius: 20px;
+            transition: width 0.3s ease;
+        }
+
+        .listen-box {
+            text-align: center;
+            padding: 30px 15px;
+            background: var(--primary-light);
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .question-label {
+            color: var(--text-light);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .play-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .play-btn {
+            min-height: 52px;
+            padding: 12px 26px;
+
+            border: none;
+            border-radius: 12px;
+
+            font-size: 16px;
+            font-weight: 600;
+
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .play-btn.normal {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(21, 94, 239, 0.18);
+        }
+
+        .play-btn.slow {
+            background: var(--surface);
+            color: var(--primary);
+            border: 1px solid var(--border);
+        }
+
+        .play-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (hover: none) {
+            .play-btn:hover {
+                transform: none;
+            }
+        }
+
+        .play-btn.playing {
+            opacity: 0.7;
+        }
+
+        .audio-note {
+            margin-top: 14px;
+            font-size: 13px;
+            color: var(--text-light);
+            min-height: 20px;
+        }
+
+        .audio-note.error {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .answer-group {
+            margin-bottom: 18px;
+        }
+
+        .answer-label {
+            display: block;
+            color: var(--text);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-family: inherit;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            outline: none;
+            background: var(--surface);
+            color: var(--text);
+            box-sizing: border-box;
+        }
+
+        .answer-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+        }
+
+        .question-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .question-navigation button {
+            flex: 1;
+        }
+
+        .answered-note {
+            text-align: center;
+            margin-top: 15px;
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        /* =====================================
+           5. RESULT SCREEN
+        ===================================== */
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .result-header h2 {
+            color: var(--text);
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .result-score {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+
+        .result-summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: var(--primary-light);
+            border-radius: 12px;
+            padding: 18px 8px;
+            text-align: center;
+        }
+
+        .summary-card strong {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .summary-card span {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .correct-number {
+            color: #16a34a;
+        }
+
+        .wrong-number {
+            color: #dc2626;
+        }
+
+        .review-title {
+            font-size: 20px;
+            color: var(--text);
+            margin-bottom: 15px;
+        }
+
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .review-item {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            background: var(--surface);
+        }
+
+        .review-item.correct {
+            border-left: 5px solid #16a34a;
+        }
+
+        .review-item.wrong {
+            border-left: 5px solid #dc2626;
+        }
+
+        .review-question {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .review-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .review-word {
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--text);
+            overflow-wrap: anywhere;
+        }
+
+        .mini-play-btn {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .mini-play-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .review-answer {
+            font-size: 14px;
+            margin-top: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .user-answer {
+            color: var(--text-light);
+        }
+
+        .correct-answer {
+            color: #16a34a;
+            font-weight: 600;
+        }
+
+        .red-letter {
+            color: #dc2626;
+            background: rgba(220, 38, 38, 0.12);
+            border-radius: 3px;
+            text-decoration: underline;
+        }
+
+        .empty-answer {
+            color: #dc2626;
+            font-style: italic;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .result-actions button {
+            flex: 1;
+            margin-top: 0;
+        }
+
+        .history-note {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 15px;
+        }
+
+        /* =====================================
+           6. RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 600px) {
+
+            .panel {
+                padding: 20px 15px;
+            }
+
+            .start-info,
+            .result-summary {
+                grid-template-columns: 1fr;
+            }
+
+            .result-actions {
+                flex-direction: column;
+            }
+
+            .quiz-info {
+                font-size: 12px;
+            }
+
+            .play-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .result-score {
+                font-size: 40px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .progress-fill,
+            .play-btn,
+            .main-btn {
+                transition: none;
+            }
+        }
+
+        /* โลโก้กดกลับหน้าหลัก */
+        .home-logo {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .home-logo:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="home-logo">
+            <h1>WordWise</h1>
+        </a>
+    </header>
+
+
+    <section class="listen-container">
+
+        <div class="page-heading">
+            <h2>Listening Game</h2>
+            <p>ฟังเสียงแล้วพิมพ์คำศัพท์พร้อมคำแปล</p>
+        </div>
+
+
+        <!-- =====================================
+             START SCREEN
+        ====================================== -->
+
+        <div id="start-screen" class="panel">
+
+            <div class="start-content">
+
+                <div class="start-icon">🎧</div>
+
+                <h3>Listening Game - UNIT 2</h3>
+
+                <p>
+                    กดปุ่มเล่นเสียงเพื่อฟังคำศัพท์ภาษาอังกฤษ
+                    แล้วพิมพ์ทั้งคำศัพท์ภาษาอังกฤษและคำแปลภาษาไทย
+                </p>
+
+            </div>
+
+            <div class="start-info">
+
+                <div class="info-card">
+                    <strong id="total-words">20</strong>
+                    <span>คำถาม</span>
+                </div>
+
+                <div class="info-card">
+                    <strong>2</strong>
+                    <span>ช่องที่ต้องตอบ</span>
+                </div>
+
+                <div class="info-card">
+                    <strong>1</strong>
+                    <span>คะแนนต่อข้อ</span>
+                </div>
+
+            </div>
+
+            <div id="support-warning" class="support-warning hidden">
+                เบราว์เซอร์นี้ไม่รองรับเสียงพูด
+                ลองเปิดเว็บนี้ใน Chrome หรือ Safari
+                (ถ้าเปิดจากลิงก์ในแอปแชท ให้เลือก "เปิดในเบราว์เซอร์")
+            </div>
+
+            <button id="start-btn" class="main-btn">
+                เริ่มเล่น
+            </button>
+
+            <p class="history-note">
+                ข้อละ 1 คะแนน ต้องตอบถูกทั้งอังกฤษและไทย ·
+                คำแปลไทยตอบความหมายใดก็ได้
+            </p>
+
+        </div>
+
+
+        <!-- =====================================
+             GAME SCREEN
+        ====================================== -->
+
+        <div id="quiz-screen" class="panel hidden">
+
+            <div class="quiz-info">
+                <span id="question-count">ข้อ 1 / 20</span>
+                <span>UNIT 2</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div class="listen-box">
+
+                <p class="question-label">
+                    ฟังเสียง แล้วพิมพ์คำศัพท์และคำแปล
+                </p>
+
+                <div class="play-buttons">
+
+                    <button id="play-btn" class="play-btn normal" type="button">
+                        🔊 เล่นเสียง
+                    </button>
+
+                    <button id="slow-btn" class="play-btn slow" type="button">
+                        🐢 เล่นช้า
+                    </button>
+
+                </div>
+
+                <p id="audio-note" class="audio-note">
+                    กดปุ่มเพื่อฟังเสียง ฟังซ้ำได้กี่ครั้งก็ได้
+                </p>
+
+            </div>
+
+            <div class="answer-group">
+
+                <label class="answer-label" for="english-input">
+                    คำศัพท์ภาษาอังกฤษ
+                </label>
+
+                <input
+                    id="english-input"
+                    class="answer-input"
+                    type="text"
+                    lang="en"
+                    placeholder="พิมพ์คำที่ได้ยิน..."
+                    autocomplete="off"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                >
+
+            </div>
+
+            <div class="answer-group">
+
+                <label class="answer-label" for="thai-input">
+                    คำแปลภาษาไทย
+                </label>
+
+                <input
+                    id="thai-input"
+                    class="answer-input"
+                    type="text"
+                    lang="th"
+                    placeholder="พิมพ์คำแปลภาษาไทย..."
+                    autocomplete="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                >
+
+            </div>
+
+            <div class="question-navigation">
+
+                <button id="previous-btn" class="secondary-btn" type="button">
+                    ← ก่อนหน้า
+                </button>
+
+                <button id="next-btn" class="main-btn" type="button" style="margin-top:0;">
+                    ถัดไป →
+                </button>
+
+            </div>
+
+            <p id="answered-note" class="answered-note">
+                ยังไม่ได้ตอบข้อนี้
+            </p>
+
+        </div>
+
+
+        <!-- =====================================
+             RESULT SCREEN
+        ====================================== -->
+
+        <div id="result-screen" class="panel hidden">
+
+            <div class="result-header">
+
+                <h2>สรุปผลการเล่น</h2>
+
+                <div id="result-score" class="result-score">
+                    0%
+                </div>
+
+                <p id="result-message" style="color:var(--text-light);">
+                    ผลการเล่นของคุณ
+                </p>
+
+            </div>
+
+            <div class="result-summary">
+
+                <div class="summary-card">
+                    <strong id="correct-count" class="correct-number">0</strong>
+                    <span>ตอบถูก</span>
+                </div>
+
+                <div class="summary-card">
+                    <strong id="wrong-count" class="wrong-number">0</strong>
+                    <span>ตอบผิด</span>
+                </div>
+
+                <div class="summary-card">
+                    <strong id="time-used">0:00</strong>
+                    <span>เวลาที่ใช้</span>
+                </div>
+
+            </div>
+
+            <h3 class="review-title">
+                ตรวจสอบคำตอบทั้งหมด
+            </h3>
+
+            <div id="review-list" class="review-list"></div>
+
+            <div class="result-actions">
+
+                <button id="retry-wrong-btn" class="secondary-btn" type="button">
+                    ฝึกเฉพาะข้อที่ผิด
+                </button>
+
+                <button id="restart-btn" class="main-btn" type="button">
+                    เล่นใหม่ทั้งหมด
+                </button>
+
+            </div>
+
+            <p class="history-note">
+                ผลการเล่นจะถูกบันทึกไว้ในอุปกรณ์นี้
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <script>
+
+        // =====================================
+        // 1. VOCABULARY DATA
+        //    (ถ้าจะทำ UNIT 2 ก๊อปไฟล์นี้ แล้วแก้ลิสต์นี้,
+        //     STORAGE_KEY และข้อความ UNIT 1)
+        // =====================================
+
+        const vocabulary = [
+    { word: "absolute", meanings: ["แน่นอน", "สมบูรณ์"] },
+    { word: "chaos", meanings: ["ยุ่งเหยิง", "วุ่นวาย"] },
+    { word: "conservation", meanings: ["การป้องกัน", "อนุรักษ์"] },
+    { word: "decrease", meanings: ["ลดลง"] },
+    { word: "evolve", meanings: ["วิวัฒนาการ"] },
+    { word: "entropy", meanings: ["การกระจายตัวของพลังงาน", "ความร้อน"] },
+    { word: "equilibrium", meanings: ["สมดุล"] },
+    { word: "fundamental", meanings: ["พื้นฐาน"] },
+    { word: "perpetual", meanings: ["ถาวร"] },
+    { word: "thermodynamics", meanings: ["อุณหพลศาสตร์"] },
+    { word: "diminish", meanings: ["ลดลง"] },
+    { word: "gradually", meanings: ["ค่อยๆ"] },
+    { word: "balance", meanings: ["สมดุล"] },
+    { word: "endure", meanings: ["อดทน"] },
+    { word: "utmost", meanings: ["สูงสุด"] },
+    { word: "preserving", meanings: ["การเก็บรักษา"] },
+    { word: "disorder", meanings: ["วุ่นวาย", "ผิดปกติ"] },
+    { word: "essential", meanings: ["จำเป็น"] },
+    { word: "tendency", meanings: ["แนวโน้ม"] },
+    { word: "concern", meanings: ["กังวล"] }
+];
+
+
+        // =====================================
+        // 2. GAME VARIABLES
+        // =====================================
+
+        const STORAGE_KEY = "wordwise-listening-unit2-history";
+
+        let questions = [];
+        let answers = [];          // { en: "", th: "" } ต่อข้อ
+        let currentIndex = 0;
+        let startTime = 0;
+        let isRetryMode = false;
+
+        const speechSupported =
+            "speechSynthesis" in window &&
+            "SpeechSynthesisUtterance" in window;
+
+        let englishVoice = null;
+
+
+        // =====================================
+        // 3. HTML ELEMENTS
+        // =====================================
+
+        const startScreen = document.getElementById("start-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultScreen = document.getElementById("result-screen");
+
+        const startBtn = document.getElementById("start-btn");
+        const supportWarning = document.getElementById("support-warning");
+
+        const questionCount = document.getElementById("question-count");
+        const progressFill = document.getElementById("progress-fill");
+
+        const playBtn = document.getElementById("play-btn");
+        const slowBtn = document.getElementById("slow-btn");
+        const audioNote = document.getElementById("audio-note");
+
+        const englishInput = document.getElementById("english-input");
+        const thaiInput = document.getElementById("thai-input");
+
+        const previousBtn = document.getElementById("previous-btn");
+        const nextBtn = document.getElementById("next-btn");
+        const answeredNote = document.getElementById("answered-note");
+
+        const resultScore = document.getElementById("result-score");
+        const resultMessage = document.getElementById("result-message");
+        const correctCount = document.getElementById("correct-count");
+        const wrongCount = document.getElementById("wrong-count");
+        const timeUsed = document.getElementById("time-used");
+
+        const reviewList = document.getElementById("review-list");
+
+        const retryWrongBtn = document.getElementById("retry-wrong-btn");
+        const restartBtn = document.getElementById("restart-btn");
+
+        document.getElementById("total-words").textContent =
+            vocabulary.length;
+
+
+        // =====================================
+        // 4. SPEECH (เสียงพูด)
+        // =====================================
+
+        function loadVoice() {
+
+            if (!speechSupported) {
+                return;
+            }
+
+            const voices = window.speechSynthesis.getVoices();
+
+            englishVoice =
+                voices.find(voice => voice.lang === "en-US") ||
+                voices.find(voice => voice.lang.startsWith("en")) ||
+                null;
+
+        }
+
+        if (speechSupported) {
+
+            loadVoice();
+
+            // บางเบราว์เซอร์โหลดรายการเสียงทีหลัง
+            window.speechSynthesis.addEventListener(
+                "voiceschanged",
+                loadVoice
+            );
+
+        } else {
+
+            supportWarning.classList.remove("hidden");
+
+            startBtn.disabled = true;
+
+        }
+
+
+        function setAudioNote(text, isError = false) {
+
+            audioNote.textContent = text;
+
+            audioNote.classList.toggle("error", isError);
+
+        }
+
+
+        function speakWord(word, rate = 0.9, button = null) {
+
+            if (!speechSupported) {
+
+                setAudioNote("เบราว์เซอร์นี้เล่นเสียงไม่ได้", true);
+
+                return;
+
+            }
+
+            const synth = window.speechSynthesis;
+
+            // หยุดเสียงที่ค้างอยู่ก่อน (ไม่สั่งถ้าไม่มี เพราะบางเครื่องจะเงียบ)
+            if (synth.speaking || synth.pending) {
+                synth.cancel();
+            }
+
+            const utterance = new SpeechSynthesisUtterance(word);
+
+            utterance.lang = "en-US";
+            utterance.rate = rate;
+
+            if (englishVoice) {
+                utterance.voice = englishVoice;
+            }
+
+            utterance.onstart = () => {
+
+                if (button) {
+                    button.classList.add("playing");
+                }
+
+                setAudioNote("กำลังเล่นเสียง...");
+
+            };
+
+            const finish = () => {
+
+                if (button) {
+                    button.classList.remove("playing");
+                }
+
+                setAudioNote("ฟังซ้ำได้กี่ครั้งก็ได้");
+
+            };
+
+            utterance.onend = finish;
+
+            utterance.onerror = (event) => {
+
+                if (button) {
+                    button.classList.remove("playing");
+                }
+
+                // การสั่งหยุดเสียงเอง (กดเล่นซ้ำ) ไม่นับเป็นข้อผิดพลาด
+                if (event.error === "canceled" || event.error === "interrupted") {
+                    return;
+                }
+
+                setAudioNote(
+                    "เล่นเสียงไม่ได้ ลองเปิดใน Chrome หรือ Safari",
+                    true
+                );
+
+            };
+
+            synth.speak(utterance);
+
+        }
+
+
+        playBtn.addEventListener("click", () => {
+
+            speakWord(questions[currentIndex].word, 0.9, playBtn);
+
+        });
+
+        slowBtn.addEventListener("click", () => {
+
+            speakWord(questions[currentIndex].word, 0.5, slowBtn);
+
+        });
+
+
+        // =====================================
+        // 5. UTILITIES
+        // =====================================
+
+        function shuffleQuestions(array) {
+
+            const shuffled = [...array];
+
+            for (let i = shuffled.length - 1; i > 0; i--) {
+
+                const j = Math.floor(Math.random() * (i + 1));
+
+                [shuffled[i], shuffled[j]] =
+                    [shuffled[j], shuffled[i]];
+
+            }
+
+            return shuffled;
+
+        }
+
+
+        function escapeHTML(text) {
+
+            return String(text).replace(/[&<>"']/g, character => {
+
+                const entities = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                };
+
+                return entities[character];
+
+            });
+
+        }
+
+
+        // =====================================
+        // 6. CHECK ANSWER
+        //    อังกฤษ: ไม่สนตัวพิมพ์ใหญ่/เล็กและช่องว่างซ้ำ
+        //    ไทย: ตอบความหมายใดก็ได้ (พิมพ์หลายความหมายคั่นด้วย , หรือ / ได้
+        //         ถ้าทุกส่วนที่พิมพ์ถูกต้อง)
+        // =====================================
+
+        function normalizeEnglish(value) {
+
+            return value
+                .trim()
+                .replace(/\s+/g, " ")
+                .toLowerCase();
+
+        }
+
+        function normalizeThai(value) {
+
+            // ภาษาไทยไม่เว้นวรรคระหว่างคำ จึงตัดช่องว่างทั้งหมดก่อนเทียบ
+            return value
+                .replace(/\s+/g, "")
+                .toLowerCase();
+
+        }
+
+        function checkEnglish(question, answer) {
+
+            return normalizeEnglish(answer) === normalizeEnglish(question.word);
+
+        }
+
+        function checkThai(question, answer) {
+
+            const accepted = question.meanings.map(normalizeThai);
+
+            const parts = answer
+                .split(/[,/、，]+/)
+                .map(normalizeThai)
+                .filter(Boolean);
+
+            return parts.length > 0 &&
+                parts.every(part => accepted.includes(part));
+
+        }
+
+        function checkItem(question, answer) {
+
+            const englishOk = checkEnglish(question, answer.en);
+            const thaiOk = checkThai(question, answer.th);
+
+            return {
+                englishOk,
+                thaiOk,
+                isCorrect: englishOk && thaiOk
+            };
+
+        }
+
+
+        // =====================================
+        // 7. START GAME
+        // =====================================
+
+        function startGame(wordList = vocabulary, retry = false) {
+
+            questions = shuffleQuestions(wordList);
+
+            answers = questions.map(() => ({ en: "", th: "" }));
+
+            currentIndex = 0;
+
+            isRetryMode = retry;
+
+            startTime = Date.now();
+
+            startScreen.classList.add("hidden");
+            resultScreen.classList.add("hidden");
+
+            quizScreen.classList.remove("hidden");
+
+            window.scrollTo(0, 0);
+
+            showQuestion();
+
+        }
+
+        startBtn.addEventListener("click", () => {
+
+            startGame();
+
+        });
+
+
+        // =====================================
+        // 8. SHOW QUESTION
+        // =====================================
+
+        function showQuestion() {
+
+            const total = questions.length;
+
+            questionCount.textContent =
+                `ข้อ ${currentIndex + 1} / ${total}`;
+
+            progressFill.style.width =
+                `${((currentIndex + 1) / total) * 100}%`;
+
+            englishInput.value = answers[currentIndex].en;
+            thaiInput.value = answers[currentIndex].th;
+
+            previousBtn.disabled = currentIndex === 0;
+
+            nextBtn.textContent = currentIndex === total - 1
+                ? "ส่งคำตอบทั้งหมด ✓"
+                : "ถัดไป →";
+
+            setAudioNote("กดปุ่มเพื่อฟังเสียง ฟังซ้ำได้กี่ครั้งก็ได้");
+
+            updateAnsweredNote();
+
+            // บนมือถือไม่โฟกัสอัตโนมัติ เพราะแป้นพิมพ์จะบังปุ่มเล่นเสียง
+            if (!("ontouchstart" in window)) {
+                englishInput.focus();
+            }
+
+        }
+
+
+        // =====================================
+        // 9. SAVE ANSWER
+        // =====================================
+
+        function saveCurrentAnswer() {
+
+            answers[currentIndex] = {
+                en: englishInput.value,
+                th: thaiInput.value
+            };
+
+        }
+
+        function updateAnsweredNote() {
+
+            const answer = answers[currentIndex];
+
+            const hasEnglish = answer.en.trim() !== "";
+            const hasThai = answer.th.trim() !== "";
+
+            if (hasEnglish && hasThai) {
+
+                answeredNote.textContent = "บันทึกคำตอบข้อนี้แล้ว";
+
+            } else if (hasEnglish || hasThai) {
+
+                answeredNote.textContent = "ตอบแล้วบางส่วน";
+
+            } else {
+
+                answeredNote.textContent = "ยังไม่ได้ตอบข้อนี้";
+
+            }
+
+        }
+
+        englishInput.addEventListener("input", () => {
+
+            saveCurrentAnswer();
+            updateAnsweredNote();
+
+        });
+
+        thaiInput.addEventListener("input", () => {
+
+            saveCurrentAnswer();
+            updateAnsweredNote();
+
+        });
+
+
+        // =====================================
+        // 10. NAVIGATION
+        // =====================================
+
+        nextBtn.addEventListener("click", () => {
+
+            saveCurrentAnswer();
+
+            if (currentIndex < questions.length - 1) {
+
+                currentIndex++;
+
+                showQuestion();
+
+            } else {
+
+                finishGame();
+
+            }
+
+        });
+
+        previousBtn.addEventListener("click", () => {
+
+            saveCurrentAnswer();
+
+            if (currentIndex > 0) {
+
+                currentIndex--;
+
+                showQuestion();
+
+            }
+
+        });
+
+        // Enter ในช่องอังกฤษ = ไปช่องไทย, Enter ในช่องไทย = ข้อถัดไป
+        englishInput.addEventListener("keydown", (event) => {
+
+            if (event.key === "Enter") {
+
+                event.preventDefault();
+
+                thaiInput.focus();
+
+            }
+
+        });
+
+        thaiInput.addEventListener("keydown", (event) => {
+
+            if (event.key === "Enter") {
+
+                event.preventDefault();
+
+                nextBtn.click();
+
+            }
+
+        });
+
+
+        // =====================================
+        // 11. HIGHLIGHT DIFFERENCES
+        //     เทียบแบบไม่สนตัวพิมพ์ใหญ่/เล็ก
+        // =====================================
+
+        function highlightDifferences(userText, correctText) {
+
+            const user = [...normalizeEnglish(userText)];
+            const correct = [...correctText];
+            const correctLower = correct.map(
+                character => character.toLowerCase()
+            );
+
+            const rows = correct.length + 1;
+            const cols = user.length + 1;
+
+            const dp = Array.from(
+                { length: rows },
+                () => Array(cols).fill(0)
+            );
+
+            for (let i = 1; i < rows; i++) {
+
+                for (let j = 1; j < cols; j++) {
+
+                    if (correctLower[i - 1] === user[j - 1]) {
+
+                        dp[i][j] = dp[i - 1][j - 1] + 1;
+
+                    } else {
+
+                        dp[i][j] = Math.max(
+                            dp[i - 1][j],
+                            dp[i][j - 1]
+                        );
+
+                    }
+
+                }
+
+            }
+
+            const matchingIndexes = new Set();
+
+            let i = correct.length;
+            let j = user.length;
+
+            while (i > 0 && j > 0) {
+
+                if (correctLower[i - 1] === user[j - 1]) {
+
+                    matchingIndexes.add(i - 1);
+
+                    i--;
+                    j--;
+
+                } else if (dp[i - 1][j] >= dp[i][j - 1]) {
+
+                    i--;
+
+                } else {
+
+                    j--;
+
+                }
+
+            }
+
+            return correct.map((character, index) => {
+
+                const safeCharacter = escapeHTML(character);
+
+                if (matchingIndexes.has(index)) {
+
+                    return safeCharacter;
+
+                }
+
+                return `<span class="red-letter">${safeCharacter}</span>`;
+
+            }).join("");
+
+        }
+
+
+        // =====================================
+        // 12. FINISH GAME
+        // =====================================
+
+        function answerHTML(text) {
+
+            if (text.trim() === "") {
+
+                return `<span class="empty-answer">ไม่ได้ตอบ</span>`;
+
+            }
+
+            return `<span class="user-answer">${escapeHTML(text)}</span>`;
+
+        }
+
+        function finishGame() {
+
+            saveCurrentAnswer();
+
+            // หยุดเสียงที่อาจยังค้างอยู่
+            if (speechSupported) {
+                window.speechSynthesis.cancel();
+            }
+
+            quizScreen.classList.add("hidden");
+            resultScreen.classList.remove("hidden");
+
+            window.scrollTo(0, 0);
+
+            let correct = 0;
+            let wrong = 0;
+
+            const results = questions.map((question, index) => {
+
+                const check = checkItem(question, answers[index]);
+
+                if (check.isCorrect) {
+                    correct++;
+                } else {
+                    wrong++;
+                }
+
+                return { question, answer: answers[index], check };
+
+            });
+
+            const total = questions.length;
+
+            const percent = Math.round((correct / total) * 100);
+
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+
+            resultScore.textContent = `${percent}%`;
+
+            correctCount.textContent = correct;
+            wrongCount.textContent = wrong;
+
+            timeUsed.textContent =
+                `${minutes}:${String(seconds).padStart(2, "0")}`;
+
+            resultMessage.textContent =
+                `คุณตอบถูก ${correct} จาก ${total} ข้อ`;
+
+
+            // รายการตรวจคำตอบ
+
+            reviewList.innerHTML = "";
+
+            results.forEach((result, index) => {
+
+                const { question, answer, check } = result;
+
+                // ถ้าอังกฤษถูก แสดงคำปกติ ไม่ขึ้นสีแดง
+                const wordDisplay = check.englishOk
+                    ? escapeHTML(question.word)
+                    : highlightDifferences(answer.en, question.word);
+
+                const englishLine = check.englishOk
+                    ? `
+                        <div class="review-answer correct-answer">
+                            ✓ อังกฤษ: ${escapeHTML(answer.en.trim())}
+                        </div>
+                    `
+                    : `
+                        <div class="review-answer">
+                            <span class="wrong-number">✗ อังกฤษของคุณ:</span>
+                            ${answerHTML(answer.en)}
+                        </div>
+                    `;
+
+                const thaiLine = check.thaiOk
+                    ? `
+                        <div class="review-answer correct-answer">
+                            ✓ ไทย: ${escapeHTML(answer.th.trim())}
+                        </div>
+                    `
+                    : `
+                        <div class="review-answer">
+                            <span class="wrong-number">✗ ไทยของคุณ:</span>
+                            ${answerHTML(answer.th)}
+                        </div>
+                        <div class="review-answer correct-answer">
+                            ✓ คำแปลที่ถูก: ${escapeHTML(question.meanings.join(" / "))}
+                        </div>
+                    `;
+
+                const item = document.createElement("div");
+
+                item.className = check.isCorrect
+                    ? "review-item correct"
+                    : "review-item wrong";
+
+                item.innerHTML = `
+
+                    <div class="review-question">
+                        ข้อ ${index + 1}
+                        ${check.isCorrect ? "· ถูกต้อง" : "· ยังไม่ถูก"}
+                    </div>
+
+                    <div class="review-top">
+
+                        <div class="review-word">
+                            ${wordDisplay}
+                        </div>
+
+                        <button
+                            type="button"
+                            class="mini-play-btn"
+                            data-word="${escapeHTML(question.word)}"
+                            aria-label="ฟังเสียงคำว่า ${escapeHTML(question.word)}">
+                            🔊
+                        </button>
+
+                    </div>
+
+                    ${englishLine}
+                    ${thaiLine}
+
+                `;
+
+                reviewList.appendChild(item);
+
+            });
+
+
+            retryWrongBtn.disabled = wrong === 0;
+
+            retryWrongBtn.textContent = wrong === 0
+                ? "ไม่มีข้อที่ผิดแล้ว!"
+                : `ฝึกเฉพาะข้อที่ผิด (${wrong} ข้อ)`;
+
+
+            saveHistory({
+                date: new Date().toISOString(),
+                correct,
+                wrong,
+                total,
+                percent,
+                time: elapsed,
+                retryMode: isRetryMode
+            });
+
+        }
+
+        // ปุ่มฟังเสียงในหน้าสรุปผล
+        reviewList.addEventListener("click", (event) => {
+
+            const button = event.target.closest(".mini-play-btn");
+
+            if (button) {
+
+                speakWord(button.dataset.word, 0.9);
+
+            }
+
+        });
+
+
+        // =====================================
+        // 13. SAVE HISTORY
+        // =====================================
+
+        function saveHistory(result) {
+
+            try {
+
+                let history = [];
+
+                try {
+
+                    history = JSON.parse(
+                        localStorage.getItem(STORAGE_KEY)
+                    ) || [];
+
+                } catch (error) {
+
+                    history = [];
+
+                }
+
+                history.push(result);
+
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(history)
+                );
+
+            } catch (error) {
+
+                // บันทึกไม่ได้ (เช่น เบราว์เซอร์ปิดการเก็บข้อมูล) ก็เล่นต่อได้
+
+            }
+
+        }
+
+
+        // =====================================
+        // 14. RETRY / RESTART
+        // =====================================
+
+        retryWrongBtn.addEventListener("click", () => {
+
+            const wrongQuestions = questions.filter(
+                (question, index) =>
+                    !checkItem(question, answers[index]).isCorrect
+            );
+
+            if (wrongQuestions.length === 0) {
+                return;
+            }
+
+            startGame(wrongQuestions, true);
+
+        });
+
+        restartBtn.addEventListener("click", () => {
+
+            startScreen.classList.remove("hidden");
+
+            quizScreen.classList.add("hidden");
+
+            resultScreen.classList.add("hidden");
+
+            questions = [];
+
+            answers = [];
+
+            currentIndex = 0;
+
+            window.scrollTo(0, 0);
+
+        });
+
+    </script>
+
+
+    <!-- ระบบธีมเดิมของ WordWise -->
+    <script src="index.js"></script>
+
+</body>
+</html>
