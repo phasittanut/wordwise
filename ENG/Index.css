@@ -1,0 +1,732 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap');
+
+/* 2. Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #155eef;
+    --primary-dark: #1048c7;
+    --primary-light: #eaf1ff;
+
+    --background: #f7f9fc;
+    --surface: #ffffff;
+
+    --text: #172b4d;
+    --text-light: #64748b;
+
+    --border: #dce3ef;
+
+    --success: #0d9668;
+
+    --shadow: 0 4px 15px rgba(20, 50, 100, 0.06);
+    --shadow-hover: 0 12px 28px rgba(21, 94, 239, 0.12);
+
+    --radius: 16px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Prompt', 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: opacity 0.4s ease;
+}
+
+/* =========================================
+   3. HEADER
+========================================= */
+
+header {
+    width: 100%;
+    min-height: 76px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    box-shadow: 0 2px 10px rgba(20, 50, 100, 0.03);
+}
+
+header h1 {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+}
+
+header h1::before {
+    content: "W";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    margin-right: 9px;
+
+    background: var(--primary);
+    color: white;
+    border-radius: 10px;
+
+    font-size: 19px;
+    vertical-align: middle;
+}
+
+/* =========================================
+   4. MAIN SECTION
+========================================= */
+
+section {
+    width: 100%;
+    max-width: 1150px;
+
+    margin: 45px auto;
+    padding: 0 25px;
+}
+
+/* =========================================
+   5. ARTICLE
+========================================= */
+
+article {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+
+    width: 100%;
+}
+
+/* =========================================
+   6. LESSON CARDS
+========================================= */
+
+.flashcards,
+.write-vocabulary,
+.quiz {
+    position: relative;
+
+    min-height: 210px;
+    padding: 28px 23px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+    overflow: hidden;
+}
+
+/* Decorative top line */
+
+.flashcards::before,
+.write-vocabulary::before,
+.quiz::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: var(--primary);
+}
+
+/* Different card colors */
+
+.write-vocabulary::before {
+    background: #ff963d;
+}
+
+.quiz::before {
+    background: #a78bfa;
+}
+
+/* Card hover */
+
+.flashcards:hover,
+.write-vocabulary:hover,
+.quiz:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-hover);
+    border-color: #b8ceff;
+}
+
+/* =========================================
+   7. CARD LINKS
+========================================= */
+
+.flashcards p,
+.write-vocabulary p,
+.quiz p {
+    width: 100%;
+    text-align: center;
+}
+
+.flashcards a,
+.write-vocabulary a,
+.quiz a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 150px;
+    padding: 12px 24px;
+
+    background: var(--primary);
+    color: white;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    text-decoration: none;
+    border-radius: 10px;
+
+    box-shadow: 0 4px 10px rgba(21, 94, 239, 0.18);
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.flashcards a:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.write-vocabulary a {
+    background: #f28b30;
+    box-shadow: 0 4px 10px rgba(242, 139, 48, 0.18);
+}
+
+.write-vocabulary a:hover {
+    background: #dc741d;
+    transform: translateY(-2px);
+}
+
+.quiz a {
+    background: #8b5cf6;
+    box-shadow: 0 4px 10px rgba(139, 92, 246, 0.18);
+}
+
+.quiz a:hover {
+    background: #7041dc;
+    transform: translateY(-2px);
+}
+
+/* Keyboard accessibility */
+
+a:focus-visible {
+    outline: 3px solid #93b4ff;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   8. ACTIVE CLICK EFFECT
+========================================= */
+
+.flashcards a:active,
+.write-vocabulary a:active,
+.quiz a:active {
+    transform: scale(0.96);
+}
+
+/* =========================================
+   9. TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+
+    header {
+        padding: 0 5%;
+    }
+
+    section {
+        margin: 35px auto;
+    }
+
+    article {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+/* =========================================
+   10. MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 550px) {
+
+    header {
+        min-height: 65px;
+        padding: 0 20px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    header h1::before {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+
+    section {
+        margin: 25px auto;
+        padding: 0 18px;
+    }
+
+    article {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .flashcards,
+    .write-vocabulary,
+    .quiz {
+        min-height: 145px;
+        padding: 22px 18px;
+        border-radius: 14px;
+    }
+
+    .flashcards a,
+    .write-vocabulary a,
+    .quiz a {
+        width: 100%;
+        max-width: 260px;
+        min-height: 46px;
+        font-size: 15px;
+    }
+}
+
+/* =========================================
+   11. SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+    header {
+        padding: 0 14px;
+    }
+
+    section {
+        padding: 0 12px;
+    }
+
+    .flashcards,
+    .write-vocabulary,
+    .quiz {
+        min-height: 125px;
+    }
+}
+
+/* =========================================
+   12. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================
+   13. WORDWISE - JAVASCRIPT COMPONENTS
+========================================= */
+
+/* Page animation */
+
+body.page-loaded {
+    opacity: 1;
+}
+
+/* Theme button */
+
+.ww-theme-button {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 999;
+
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+
+    font-size: 20px;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.ww-theme-button:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Toast */
+
+.ww-toast {
+    position: fixed;
+    top: 90px;
+    right: 22px;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    max-width: calc(100vw - 32px);
+    padding: 14px 20px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+    opacity: 0;
+    transform: translateX(20px);
+
+    transition: 0.3s ease;
+}
+
+.ww-toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.ww-toast-icon {
+    width: 26px;
+    height: 26px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.ww-toast-success .ww-toast-icon {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.ww-toast-error .ww-toast-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Dark Mode */
+
+html[data-theme="dark"] {
+    --background: #101827;
+    --surface: #1c293b;
+
+    --text: #edf3ff;
+    --text-light: #a5b4c8;
+
+    --border: #34445b;
+
+    --primary-light: #243e68;
+
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="dark"] .ww-theme-button {
+    background: #1c293b;
+    color: white;
+}
+
+html[data-theme="dark"] .ww-toast {
+    background: #1c293b;
+    color: white;
+    border-color: #34445b;
+}
+
+/* Mobile */
+
+@media (max-width: 550px) {
+
+    .ww-theme-button {
+        width: 44px;
+        height: 44px;
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .ww-toast {
+        top: 75px;
+        right: 12px;
+        left: 12px;
+        max-width: none;
+    }
+}
+
+
+
+/* =========================================
+   HOME: จัดการ์ดให้อยู่กึ่งกลาง แถวสุดท้ายไม่ชิดซ้าย
+========================================= */
+
+.home-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+}
+
+.home-cards > div {
+    flex: 0 1 calc((100% - 44px) / 3);
+    min-width: 0;
+}
+
+/* =========================================
+   การ์ดคำศัพท์ (เขียว) และ ฟังเสียง (ชมพู)
+========================================= */
+
+.vocabulary,
+.listening {
+    position: relative;
+    min-height: 210px;
+    padding: 28px 23px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+.vocabulary::before,
+.listening::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+}
+
+.vocabulary::before { background: #10b981; }
+.listening::before  { background: #ec4899; }
+
+.vocabulary:hover,
+.listening:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-hover);
+    border-color: #b8ceff;
+}
+
+.vocabulary p,
+.listening p {
+    width: 100%;
+    text-align: center;
+}
+
+.vocabulary a,
+.listening a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    padding: 12px 24px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vocabulary a {
+    background: #10b981;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.18);
+}
+
+.vocabulary a:hover {
+    background: #059669;
+    transform: translateY(-2px);
+}
+
+.listening a {
+    background: #ec4899;
+    box-shadow: 0 4px 10px rgba(236, 72, 153, 0.18);
+}
+
+.listening a:hover {
+    background: #db2777;
+    transform: translateY(-2px);
+}
+
+.vocabulary a:active,
+.listening a:active {
+    transform: scale(0.96);
+}
+
+/* แท็บเล็ต: 2 คอลัมน์ */
+@media (max-width: 850px) {
+    .home-cards {
+        gap: 18px;
+    }
+
+    .home-cards > div {
+        flex-basis: calc((100% - 18px) / 2);
+    }
+}
+
+/* มือถือ: 1 คอลัมน์ */
+@media (max-width: 550px) {
+    .home-cards {
+        gap: 16px;
+    }
+
+    .home-cards > div {
+        flex-basis: 100%;
+    }
+
+    .vocabulary,
+    .listening {
+        min-height: 145px;
+        padding: 22px 18px;
+        border-radius: 14px;
+    }
+
+    .vocabulary a,
+    .listening a {
+        width: 100%;
+        max-width: 260px;
+        min-height: 46px;
+        font-size: 15px;
+    }
+}
+
+/* =========================================
+   การ์ด Quiz พิเศษ (เหลือง/ทอง)
+========================================= */
+
+.special-quiz {
+    position: relative;
+    min-height: 210px;
+    padding: 28px 23px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+.special-quiz::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #eab308;
+}
+
+.special-quiz:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow-hover);
+    border-color: #b8ceff;
+}
+
+.special-quiz p {
+    width: 100%;
+    text-align: center;
+}
+
+.special-quiz a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    padding: 12px 24px;
+    background: #eab308;
+    color: #422006;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(234, 179, 8, 0.25);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.special-quiz a:hover {
+    background: #ca8a04;
+    transform: translateY(-2px);
+}
+
+.special-quiz a:active {
+    transform: scale(0.96);
+}
+
+@media (max-width: 550px) {
+    .special-quiz {
+        min-height: 145px;
+        padding: 22px 18px;
+        border-radius: 14px;
+    }
+
+    .special-quiz a {
+        width: 100%;
+        max-width: 260px;
+        min-height: 46px;
+        font-size: 15px;
+    }
+}

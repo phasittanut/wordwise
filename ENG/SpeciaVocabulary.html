@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WordWise - UNIT Special Vocabulary</title>
+
+    <link rel="stylesheet" href="Index.css">
+
+    <style>
+        /* =====================================
+           1. PAGE
+        ===================================== */
+
+        .vocab-page {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .back-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title h2 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .page-title p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* =====================================
+           2. VOCABULARY LIST
+        ===================================== */
+
+        .vocab-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .vocab-item {
+            display: grid;
+            grid-template-columns: 40px minmax(130px, 1fr) 2fr;
+            align-items: center;
+            gap: 16px;
+
+            padding: 16px 20px;
+
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+            border-radius: 14px;
+
+            box-shadow: var(--shadow);
+
+            transition: 0.2s ease;
+        }
+
+        .vocab-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .vocab-number {
+            width: 36px;
+            height: 36px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--primary-light);
+            color: var(--primary);
+
+            border-radius: 10px;
+
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .vocab-word {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            overflow-wrap: anywhere;
+        }
+
+        .vocab-meaning {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* =====================================
+           3. RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 600px) {
+
+            .vocab-page {
+                margin: 25px auto;
+                padding: 0 16px;
+            }
+
+            .page-title h2 {
+                font-size: 24px;
+            }
+
+            .vocab-item {
+                grid-template-columns: 36px 1fr;
+                gap: 4px 12px;
+                padding: 14px 16px;
+            }
+
+            .vocab-number {
+                grid-row: span 2;
+                align-self: start;
+            }
+
+            .vocab-word {
+                font-size: 19px;
+            }
+
+            .vocab-meaning {
+                font-size: 15px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .vocab-item {
+                transition: none;
+            }
+        }
+
+        /* โลโก้กดกลับหน้าหลัก */
+        .home-logo {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .home-logo:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="home-logo">
+            <h1>WordWise</h1>
+        </a>
+    </header>
+
+    <main class="vocab-page">
+
+        <div class="page-top">
+            <a href="Specialindex.html" class="back-link">
+                ← กลับไปเลือก UNIT
+            </a>
+
+            <strong>UNIT Special</strong>
+        </div>
+
+        <div class="page-title">
+            <h2>Vocabulary List</h2>
+            <p id="total-text">ศัพท์ภาษาอังกฤษ 20 คำ</p>
+        </div>
+
+        <ul class="vocab-list" id="vocab-list"></ul>
+
+    </main>
+
+    <script>
+
+        // =====================================
+        // VOCABULARY DATA
+        // (ถ้าจะทำ UNIT special ก๊อปไฟล์นี้ แล้วแก้ลิสต์นี้กับป้าย UNIT)
+        // =====================================
+const vocabulary = [
+    { word: "innovative", meanings: ["ส่งเสริม", "ริเริ่ม", "ที่ปรับปรุงใหม่"] },
+    { word: "optics", meanings: ["ทัศนศาสตร์"] },
+    { word: "gravity", meanings: ["แรงโน้มถ่วง"] },
+    { word: "refine", meanings: ["กลั่น", "ขัดเกลา", "ปรับปรุง"] },
+    { word: "inertia", meanings: ["ความเฉื่อย"] },
+    { word: "foundation", meanings: ["พื้นฐาน"] },
+    { word: "reciprocal", meanings: ["ซึ่งกันและกัน"] },
+    { word: "orbit", meanings: ["วงโคจร"] },
+    { word: "decrease", meanings: ["ลดลง"] },
+    { word: "entropy", meanings: ["การกระจายตัวของพลังงาน", "ความร้อน"] },
+    { word: "equilibrium", meanings: ["สมดุล"] },
+    { word: "perpetual", meanings: ["ถาวร"] },
+    { word: "thermodynamics", meanings: ["อุณหพลศาสตร์"] },
+    { word: "gradually", meanings: ["ค่อยๆ"] },
+    { word: "balance", meanings: ["สมดุล"] },
+    { word: "preserving", meanings: ["การเก็บรักษา"] },
+    { word: "essential", meanings: ["จำเป็น"] },
+    { word: "tendency", meanings: ["แนวโน้ม"] },
+    { word: "antibody", meanings: ["สารภูมิต้านทาน"] },
+    { word: "hypothesize", meanings: ["ตั้งสมมติฐาน"] },
+    { word: "clinical", meanings: ["เกี่ยวกับคลินิก"] },
+    { word: "simian", meanings: ["สัตว์จำพวกลิง"] },
+    { word: "primate", meanings: ["สัตว์เลี้ยงลูกด้วยนม"] },
+    { word: "demonstrate", meanings: ["สาธิต", "แสดง"] },
+    { word: "evolution", meanings: ["วิวัฒนาการ"] },
+    { word: "fundamental", meanings: ["พื้นฐาน"] },
+    { word: "underway", meanings: ["กำลังดำเนินการ"] },
+    { word: "generate", meanings: ["สร้าง", "ผลิต"] },
+    { word: "subsequent", meanings: ["ภายหลัง", "ต่อมา"] },
+    { word: "elicit", meanings: ["กระตุ้น", "ดึงออกมา"] },
+    { word: "Cardiovascular", meanings: ["หัวใจและหลอดเลือด"] },
+    { word: "endurance", meanings: ["ความอดทน"] },
+    { word: "neurological", meanings: ["ระบบประสาท"] },
+    { word: "joint", meanings: ["ข้อต่อ"] },
+    { word: "orthopedic", meanings: ["เกี่ยวกับกระดูก"] },
+    { word: "therapy", meanings: ["การบำบัด"] },
+    { word: "lungs", meanings: ["ปอด"] },
+    { word: "newborn", meanings: ["ทารก"] },
+    { word: "blood vessels", meanings: ["เส้นเลือด"] },
+    { word: "treatment", meanings: ["การรักษา"] },
+    { word: "bend", meanings: ["โค้งงอ"] },
+    { word: "hardship", meanings: ["ความยากลำบาก"] },
+    { word: "resilience", meanings: ["ความยืดหยุ่น, ความสามารถในการฟื้นตัว"] },
+    { word: "adversity", meanings: ["ความทุกข์ยาก, ความลำบาก"] },
+    { word: "perseverance", meanings: ["ความพากเพียร, ความอดทน"] },
+    { word: "tenacity", meanings: ["ความมุ่งมั่น, ความดื้อรั้น"] },
+    { word: "determination", meanings: ["ความมุ่งมั่น, การตัดสินใจ"] },
+    { word: "grit", meanings: ["ความกล้าหาญ, ความอดทน"] },
+    { word: "fortitude", meanings: ["ความเข้มแข็งทางจิตใจ"] },
+    { word: "courage", meanings: ["ความกล้าหาญ"] },
+    { word: "affinity", meanings: ["ความสัมพันธ์", "ความผูกพัน"] },
+    { word: "heroic", meanings: ["กล้าหาญ"] },
+    { word: "commission", meanings: ["ว่าจ้าง, คำสั่งจ้าง"] },
+    { word: "portrait", meanings: ["รูปถ่ายคน, ภาพเหมือน"] },
+    { word: "depiction", meanings: ["การพรรณนา, การวาดภาพ"] },
+    { word: "revitalization", meanings: ["ทำให้มีชีวิตชีวา"] },
+    { word: "essence", meanings: ["ลักษณะสำคัญ, แก่นแท้"] },
+    { word: "feature", meanings: ["คุณสมบัติ, ลักษณะ"] },
+    { word: "commemorate", meanings: ["รำลึก, ไว้ระลึกเป็นที่ระลึก"] },
+    { word: "likeness", meanings: ["ความคล้ายคลึง, เหมือนกัน"] },
+    { word: "deceased", meanings: ["ตาย, ผู้ล่วงลับ"] },
+    { word: "revere", meanings: ["เคารพ, นับถือ"] },
+    { word: "elegant", meanings: ["งดงาม, สง่า"] },
+    { word: "stylized", meanings: ["ทำให้ทันสมัย (เก๋ๆ)"] },
+    { word: "assert", meanings: ["ยืนยัน, อ้างสิทธิ์"] },
+    { word: "immortalize", meanings: ["ทำให้เป็นอมตะ"] },
+    { word: "contour", meanings: ["ลักษณะทั่วไป, โครงร่าง, รูปร่าง"] },
+    { word: "predominately", meanings: ["ส่วนใหญ่,เหนือกว่า"] },
+    { word: "discernible", meanings: ["ซึ่งมองเห็นได้, สังเกตได้"] },
+    { word: "strategically", meanings: ["อย่างมีกลยุทธ์"] }
+];
+
+
+
+
+        // =====================================
+        // RENDER LIST
+        // =====================================
+
+        const list = document.getElementById("vocab-list");
+
+        document.getElementById("total-text").textContent =
+            `ศัพท์ภาษาอังกฤษ ${vocabulary.length} คำ`;
+
+        vocabulary.forEach((item, index) => {
+
+            const row = document.createElement("li");
+            row.className = "vocab-item";
+
+            const number = document.createElement("span");
+            number.className = "vocab-number";
+            number.textContent = index + 1;
+
+            const word = document.createElement("span");
+            word.className = "vocab-word";
+            word.textContent = item.word;
+
+            const meaning = document.createElement("span");
+            meaning.className = "vocab-meaning";
+            meaning.textContent = item.meanings.join(", ");
+
+            row.append(number, word, meaning);
+            list.appendChild(row);
+
+        });
+
+    </script>
+
+    <!-- ระบบธีมเดิมของ WordWise -->
+    <script src="index.js"></script>
+
+</body>
+</html>

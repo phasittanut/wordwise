@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WordWise - UNIT 2 Flashcards</title>
+
+    <link rel="stylesheet" href="Index.css">
+
+    <style>
+        /* =====================================
+           1. PAGE HEADER
+        ===================================== */
+
+        .flash-page {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .back-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title h2 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .page-title p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* =====================================
+           2. PROGRESS BAR
+        ===================================== */
+
+        .progress-section {
+            margin-bottom: 25px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 9px;
+            background: var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--primary);
+            border-radius: 20px;
+            transition: width 0.3s ease;
+        }
+
+        /* =====================================
+           3. FLASHCARD
+        ===================================== */
+
+        .card-area {
+            perspective: 1000px;
+            margin-bottom: 25px;
+        }
+
+        .flash-card {
+            width: 100%;
+            min-height: 330px;
+            position: relative;
+
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+
+            cursor: pointer;
+        }
+
+        .flash-card:focus-visible {
+            outline: 3px solid #93b4ff;
+            outline-offset: 4px;
+            border-radius: 22px;
+        }
+
+        .flash-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+
+            min-height: 330px;
+            padding: 35px 25px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+
+            box-shadow: var(--shadow);
+
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .card-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .card-back .card-label {
+            color: #dbeafe;
+        }
+
+        .card-word {
+            font-size: clamp(30px, 6vw, 48px);
+            font-weight: 700;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .card-meaning {
+            font-size: clamp(20px, 4vw, 27px);
+            font-weight: 500;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .card-hint {
+            position: absolute;
+            bottom: 25px;
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        .card-back .card-hint {
+            color: #dbeafe;
+        }
+
+        /* =====================================
+           4. CARD CONTROLS
+        ===================================== */
+
+        .card-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .action-btn {
+            flex: 1;
+            min-height: 50px;
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .know-btn {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .unknown-btn {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .action-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .shuffle-btn {
+            display: block;
+            margin: 0 auto;
+            padding: 10px 20px;
+
+            background: var(--primary-light);
+            color: var(--primary);
+
+            border: none;
+            border-radius: 10px;
+
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* =====================================
+           5. SCORE INFORMATION
+        ===================================== */
+
+        .score-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .score-box {
+            padding: 17px;
+            text-align: center;
+
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .score-box span {
+            display: block;
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .score-box strong {
+            font-size: 25px;
+        }
+
+        .known-number {
+            color: #16a34a;
+        }
+
+        .unknown-number {
+            color: #dc2626;
+        }
+
+        /* =====================================
+           6. RESULT SCREEN
+        ===================================== */
+
+        .result-screen {
+            display: none;
+            text-align: center;
+
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+
+            padding: 35px 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .result-screen.show {
+            display: block;
+        }
+
+        .result-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .result-screen h2 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .result-screen p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .result-score {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .result-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+        .primary-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .secondary-btn {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .result-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* =====================================
+           7. RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 550px) {
+
+            .flash-page {
+                margin: 25px auto;
+                padding: 0 16px;
+            }
+
+            .page-title h2 {
+                font-size: 24px;
+            }
+
+            .flash-card,
+            .card-face {
+                min-height: 290px;
+            }
+
+            .card-face {
+                padding: 25px 18px;
+            }
+
+            .card-controls {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                min-height: 46px;
+            }
+
+            .result-screen {
+                padding: 28px 18px;
+            }
+        }
+
+        /* ลด Animation ตามการตั้งค่าของผู้ใช้ */
+        @media (prefers-reduced-motion: reduce) {
+            .flash-card,
+            .progress-fill,
+            .action-btn {
+                transition: none;
+            }
+        }
+
+
+        /* =====================================
+           8. TOUCH / MOBILE
+        ===================================== */
+
+        /* กันการซูมเมื่อแตะรัวๆ และเอากรอบไฮไลต์ตอนแตะออก */
+        .flash-card,
+        .action-btn,
+        .shuffle-btn,
+        .result-btn {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ข้อความบอกใบ้ให้อยู่กลางการ์ดและตัดบรรทัดได้บนจอแคบ */
+        .card-hint {
+            left: 0;
+            right: 0;
+            padding: 0 18px;
+            text-align: center;
+        }
+
+        /* จอสัมผัสไม่มี hover: กันปุ่มค้างลอยหลังแตะ */
+        @media (hover: none) {
+            .action-btn:hover {
+                transform: none;
+            }
+        }
+
+
+        /* โลโก้กดกลับหน้าหลัก */
+        .home-logo {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .home-logo:hover {
+            opacity: 0.85;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="home-logo">
+            <h1>WordWise</h1>
+        </a>
+    </header>
+
+    <main class="flash-page">
+
+        <!-- ส่วนหัว -->
+        <div class="page-top">
+            <a href="Flashcardsindex.html" class="back-link">
+                ← กลับไปเลือก UNIT
+            </a>
+
+            <strong>UNIT 2</strong>
+        </div>
+
+        <div class="page-title">
+            <h2>Vocabulary Flashcards</h2>
+            <p id="total-text">ศัพท์ภาษาอังกฤษ 20 คำ</p>
+        </div>
+
+        <!-- หน้าจอเล่นเกม -->
+        <div id="game-screen">
+
+            <!-- Progress Bar -->
+            <div class="progress-section">
+
+                <div class="progress-info">
+                    <span id="card-count">คำศัพท์ 1 / 20</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+            </div>
+
+            <!-- คะแนน -->
+            <div class="score-info">
+
+                <div class="score-box">
+                    <span>จำได้แล้ว</span>
+                    <strong class="known-number" id="known-count">0</strong>
+                </div>
+
+                <div class="score-box">
+                    <span>ยังจำไม่ได้</span>
+                    <strong class="unknown-number" id="unknown-count">0</strong>
+                </div>
+
+            </div>
+
+            <!-- Flashcard -->
+            <div class="card-area">
+
+                <div class="flash-card" id="flash-card"
+                    tabindex="0" role="button"
+                    aria-label="การ์ดคำศัพท์ กดเพื่อพลิกดูคำแปล">
+
+                    <!-- ด้านหน้า -->
+                    <div class="card-face card-front">
+
+                        <span class="card-label">
+                            ENGLISH WORD
+                        </span>
+
+                        <h2 class="card-word" id="english-word">
+                            acceleration
+                        </h2>
+
+                        <span class="card-hint">
+                            คลิกการ์ดเพื่อดูคำแปล
+                        </span>
+
+                    </div>
+
+                    <!-- ด้านหลัง -->
+                    <div class="card-face card-back">
+
+                        <span class="card-label">
+                            THAI MEANING
+                        </span>
+
+                        <p class="card-meaning" id="thai-meaning">
+                            ความเร่ง
+                        </p>
+
+                        <span class="card-hint">
+                            เลือกว่าจำคำนี้ได้หรือไม่
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ปุ่มจำได้ / จำไม่ได้ -->
+            <div class="card-controls">
+
+                <button class="action-btn unknown-btn"
+                    id="unknown-btn">
+                    ✕ ยังจำไม่ได้
+                </button>
+
+                <button class="action-btn know-btn"
+                    id="know-btn">
+                    ✓ จำได้แล้ว
+                </button>
+
+            </div>
+
+            <button class="shuffle-btn" id="shuffle-btn">
+                ⇄ สุ่มลำดับใหม่
+            </button>
+
+        </div>
+
+        <!-- หน้าสรุปผล -->
+        <div class="result-screen" id="result-screen">
+
+            <div class="result-icon">🏆</div>
+
+            <h2>จบการฝึกแล้ว!</h2>
+
+            <p>มาดูผลการจำคำศัพท์ของคุณกัน</p>
+
+            <div class="result-score" id="result-score">
+                0 / 20
+            </div>
+
+            <div class="score-info">
+
+                <div class="score-box">
+                    <span>จำได้แล้ว</span>
+                    <strong class="known-number" id="final-known">
+                        0
+                    </strong>
+                </div>
+
+                <div class="score-box">
+                    <span>ยังจำไม่ได้</span>
+                    <strong class="unknown-number" id="final-unknown">
+                        0
+                    </strong>
+                </div>
+
+            </div>
+
+            <p id="result-message"></p>
+
+            <div class="result-actions">
+
+                <button class="result-btn primary-btn"
+                    id="review-btn">
+                    ทบทวนคำที่จำไม่ได้
+                </button>
+
+                <button class="result-btn secondary-btn"
+                    id="restart-btn">
+                    เริ่มใหม่ทั้งหมด
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- JavaScript ระบบ Flashcards -->
+    <script>
+
+        // =====================================
+        // 1. VOCABULARY DATA
+        //    (meanings = ความหมายทั้งหมดของคำนั้น)
+        // =====================================
+
+        const vocabulary = [
+    { word: "absolute", meanings: ["แน่นอน", "สมบูรณ์"] },
+    { word: "chaos", meanings: ["ยุ่งเหยิง", "วุ่นวาย"] },
+    { word: "conservation", meanings: ["การป้องกัน", "อนุรักษ์"] },
+    { word: "decrease", meanings: ["ลดลง"] },
+    { word: "evolve", meanings: ["วิวัฒนาการ"] },
+    { word: "entropy", meanings: ["การกระจายตัวของพลังงาน", "ความร้อน"] },
+    { word: "equilibrium", meanings: ["สมดุล"] },
+    { word: "fundamental", meanings: ["พื้นฐาน"] },
+    { word: "perpetual", meanings: ["ถาวร"] },
+    { word: "thermodynamics", meanings: ["อุณหพลศาสตร์"] },
+    { word: "diminish", meanings: ["ลดลง"] },
+    { word: "gradually", meanings: ["ค่อยๆ"] },
+    { word: "balance", meanings: ["สมดุล"] },
+    { word: "endure", meanings: ["อดทน"] },
+    { word: "utmost", meanings: ["สูงสุด"] },
+    { word: "preserving", meanings: ["การเก็บรักษา"] },
+    { word: "disorder", meanings: ["วุ่นวาย", "ผิดปกติ"] },
+    { word: "essential", meanings: ["จำเป็น"] },
+    { word: "tendency", meanings: ["แนวโน้ม"] },
+    { word: "concern", meanings: ["กังวล"] }
+];
+
+
+        // =====================================
+        // 2. GAME VARIABLES
+        // =====================================
+
+        let cards = [];
+        let currentIndex = 0;
+
+        let knownWords = [];
+        let unknownWords = [];
+
+        let isFlipped = false;
+        let isReviewMode = false;
+        let isChanging = false;   // กำลังพลิกการ์ดกลับ รอเปลี่ยนคำ
+
+        const STORAGE_KEY = "wordwise-unit2-progress";
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+
+        // =====================================
+        // 3. GET HTML ELEMENTS
+        // =====================================
+
+        const flashCard = document.getElementById("flash-card");
+
+        const englishWord = document.getElementById("english-word");
+        const thaiMeaning = document.getElementById("thai-meaning");
+
+        const cardCount = document.getElementById("card-count");
+        const progressPercent = document.getElementById("progress-percent");
+        const progressFill = document.getElementById("progress-fill");
+
+        const knownCount = document.getElementById("known-count");
+        const unknownCount = document.getElementById("unknown-count");
+
+        const knowBtn = document.getElementById("know-btn");
+        const unknownBtn = document.getElementById("unknown-btn");
+        const shuffleBtn = document.getElementById("shuffle-btn");
+
+        const gameScreen = document.getElementById("game-screen");
+        const resultScreen = document.getElementById("result-screen");
+
+        const resultScore = document.getElementById("result-score");
+        const finalKnown = document.getElementById("final-known");
+        const finalUnknown = document.getElementById("final-unknown");
+        const resultMessage = document.getElementById("result-message");
+
+        const reviewBtn = document.getElementById("review-btn");
+        const restartBtn = document.getElementById("restart-btn");
+
+        document.getElementById("total-text").textContent =
+            `ศัพท์ภาษาอังกฤษ ${vocabulary.length} คำ`;
+
+
+        // =====================================
+        // 4. SHUFFLE FUNCTION
+        // =====================================
+
+        function shuffleCards(array) {
+
+            const shuffled = [...array];
+
+            for (let i = shuffled.length - 1; i > 0; i--) {
+
+                const j = Math.floor(Math.random() * (i + 1));
+
+                [shuffled[i], shuffled[j]] =
+                    [shuffled[j], shuffled[i]];
+
+            }
+
+            return shuffled;
+        }
+
+
+        // =====================================
+        // 5. SAVE / LOAD PROGRESS
+        // =====================================
+
+        function saveProgress() {
+
+            const progress = {
+                order: cards.map(card => card.word),
+                known: knownWords.map(card => card.word),
+                unknown: unknownWords.map(card => card.word),
+                reviewMode: isReviewMode
+            };
+
+            try {
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(progress)
+                );
+            } catch (error) {
+                // ถ้าเบราว์เซอร์ไม่ให้บันทึก ก็เล่นต่อได้ตามปกติ
+            }
+
+        }
+
+
+        function loadProgress() {
+
+            try {
+
+                const saved = JSON.parse(
+                    localStorage.getItem(STORAGE_KEY)
+                );
+
+                if (!saved || !Array.isArray(saved.order)) {
+                    return false;
+                }
+
+                const byWord = new Map(
+                    vocabulary.map(item => [item.word, item])
+                );
+
+                const toCards = list =>
+                    (Array.isArray(list) ? list : [])
+                        .map(word => byWord.get(word))
+                        .filter(Boolean);
+
+                const order = toCards(saved.order);
+                const known = toCards(saved.known);
+                const unknown = toCards(saved.unknown);
+
+                if (
+                    order.length === 0 ||
+                    known.length + unknown.length > order.length
+                ) {
+                    return false;
+                }
+
+                cards = order;
+                knownWords = known;
+                unknownWords = unknown;
+
+                currentIndex = known.length + unknown.length;
+                isReviewMode = Boolean(saved.reviewMode);
+
+                return true;
+
+            } catch (error) {
+
+                return false;
+
+            }
+
+        }
+
+
+        // =====================================
+        // 6. UPDATE PROGRESS BAR
+        // =====================================
+
+        function updateProgress() {
+
+            const total = cards.length;
+
+            const completed = knownWords.length + unknownWords.length;
+
+            const percent = total === 0
+                ? 0
+                : Math.round((completed / total) * 100);
+
+            cardCount.textContent =
+                `คำศัพท์ ${Math.min(currentIndex + 1, total)} / ${total}`;
+
+            progressPercent.textContent = `${percent}%`;
+
+            progressFill.style.width = `${percent}%`;
+
+            knownCount.textContent = knownWords.length;
+            unknownCount.textContent = unknownWords.length;
+
+        }
+
+
+        // =====================================
+        // 7. SHOW CURRENT CARD
+        // =====================================
+
+        function showCard() {
+
+            if (currentIndex >= cards.length) {
+                finishGame();
+                return;
+            }
+
+            const card = cards[currentIndex];
+
+            const wasFlipped = flashCard.classList.contains("flipped");
+
+            flashCard.classList.remove("flipped");
+
+            isFlipped = false;
+
+            updateProgress();
+
+            // ถ้าการ์ดยังหงายอยู่ รอให้พลิกกลับไปครึ่งทางก่อน
+            // แล้วค่อยเปลี่ยนคำ เพื่อไม่ให้เห็นคำแปลของคำถัดไปก่อนเวลา
+            const delay = wasFlipped && !reduceMotion.matches ? 300 : 0;
+
+            function applyCard() {
+
+                englishWord.textContent = card.word;
+
+                // แสดงความหมายทั้งหมดของคำนั้น
+                thaiMeaning.textContent = card.meanings.join(", ");
+
+                isChanging = false;
+
+            }
+
+            if (delay === 0) {
+
+                applyCard();
+
+            } else {
+
+                isChanging = true;
+
+                setTimeout(applyCard, delay);
+
+            }
+
+        }
+
+
+        // =====================================
+        // 8. FLIP CARD
+        // =====================================
+
+        let lastSwipeTime = 0;
+
+        function flipCard() {
+
+            // กันเบราว์เซอร์บางตัวที่ยิง click ตามหลังการปัด
+            if (Date.now() - lastSwipeTime < 400) {
+                return;
+            }
+
+            if (isChanging || currentIndex >= cards.length) {
+                return;
+            }
+
+            flashCard.classList.toggle("flipped");
+
+            isFlipped = flashCard.classList.contains("flipped");
+
+        }
+
+        flashCard.addEventListener("click", flipCard);
+
+
+        // =====================================
+        // 9. ANSWER WORD
+        // =====================================
+
+        function answerWord(isKnown) {
+
+            if (isChanging || currentIndex >= cards.length) {
+                return;
+            }
+
+            const currentWord = cards[currentIndex];
+
+            if (isKnown) {
+                knownWords.push(currentWord);
+            } else {
+                unknownWords.push(currentWord);
+            }
+
+            currentIndex++;
+
+            saveProgress();
+
+            showCard();
+
+        }
+
+
+        knowBtn.addEventListener("click", () => {
+            answerWord(true);
+        });
+
+        unknownBtn.addEventListener("click", () => {
+            answerWord(false);
+        });
+
+
+        // =====================================
+        // 10. KEYBOARD SHORTCUTS
+        //     Space / Enter = พลิกการ์ด
+        //     ← = ยังจำไม่ได้   → = จำได้แล้ว
+        // =====================================
+
+        document.addEventListener("keydown", (event) => {
+
+            if (gameScreen.style.display === "none") {
+                return;
+            }
+
+            // ไม่ยุ่งกับปุ่มหรือลิงก์ที่กำลังโฟกัสอยู่
+            if (event.target.closest("button, a")) {
+                return;
+            }
+
+            if (event.key === " " || event.key === "Enter") {
+
+                event.preventDefault();
+                flipCard();
+
+            } else if (event.key === "ArrowRight") {
+
+                answerWord(true);
+
+            } else if (event.key === "ArrowLeft") {
+
+                answerWord(false);
+
+            }
+
+        });
+
+
+        // =====================================
+        // 10.5 TOUCH SWIPE (มือถือ)
+        //      ปัดขวา = จำได้ / ปัดซ้าย = ยังจำไม่ได้ (ไม่ต้องพลิกก่อน)
+        // =====================================
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        flashCard.addEventListener("touchstart", (event) => {
+
+            const touch = event.changedTouches[0];
+
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
+
+        }, { passive: true });
+
+        flashCard.addEventListener("touchend", (event) => {
+
+            const touch = event.changedTouches[0];
+
+            const moveX = touch.clientX - touchStartX;
+            const moveY = touch.clientY - touchStartY;
+
+            // ต้องปัดแนวนอนชัดเจน ไม่ใช่การเลื่อนหน้าจอขึ้นลง
+            if (
+                Math.abs(moveX) > 60 &&
+                Math.abs(moveX) > Math.abs(moveY) * 1.5
+            ) {
+
+                lastSwipeTime = Date.now();
+
+                answerWord(moveX > 0);
+
+            }
+
+        }, { passive: true });
+
+        // บอกวิธีปัดบนอุปกรณ์ที่เป็นจอสัมผัส
+        if ("ontouchstart" in window) {
+
+            document.querySelector(".card-front .card-hint").textContent =
+                "แตะดูคำแปล · ปัดขวา = จำได้ · ปัดซ้าย = ยังจำไม่ได้";
+
+            document.querySelector(".card-back .card-hint").textContent =
+                "ปัดขวา = จำได้ · ปัดซ้าย = ยังจำไม่ได้";
+
+        }
+
+
+        // =====================================
+        // 11. SHUFFLE BUTTON
+        // =====================================
+
+        shuffleBtn.addEventListener("click", () => {
+
+            if (isReviewMode) {
+                cards = shuffleCards(cards);
+            } else {
+                cards = shuffleCards(vocabulary);
+            }
+
+            currentIndex = 0;
+
+            knownWords = [];
+            unknownWords = [];
+
+            saveProgress();
+
+            showCard();
+
+        });
+
+
+        // =====================================
+        // 12. FINISH GAME
+        // =====================================
+
+        function finishGame() {
+
+            gameScreen.style.display = "none";
+            resultScreen.classList.add("show");
+
+            const totalKnown = knownWords.length;
+            const totalUnknown = unknownWords.length;
+
+            const total = totalKnown + totalUnknown;
+
+            const percent = total === 0
+                ? 0
+                : Math.round((totalKnown / total) * 100);
+
+            resultScore.textContent =
+                `${totalKnown} / ${total}`;
+
+            finalKnown.textContent = totalKnown;
+            finalUnknown.textContent = totalUnknown;
+
+            resultMessage.textContent =
+                `คุณจำคำศัพท์ได้ ${percent}%`;
+
+            reviewBtn.disabled = totalUnknown === 0;
+
+            saveProgress();
+
+        }
+
+
+        // =====================================
+        // 13. REVIEW UNKNOWN WORDS
+        // =====================================
+
+        reviewBtn.addEventListener("click", () => {
+
+            if (unknownWords.length === 0) {
+                return;
+            }
+
+            cards = shuffleCards(unknownWords);
+
+            knownWords = [];
+            unknownWords = [];
+
+            currentIndex = 0;
+
+            isReviewMode = true;
+
+            gameScreen.style.display = "block";
+            resultScreen.classList.remove("show");
+
+            saveProgress();
+
+            showCard();
+
+        });
+
+
+        // =====================================
+        // 14. RESTART GAME
+        // =====================================
+
+        restartBtn.addEventListener("click", () => {
+
+            startGame();
+
+        });
+
+
+        // =====================================
+        // 15. START GAME
+        // =====================================
+
+        function startGame() {
+
+            cards = shuffleCards(vocabulary);
+
+            currentIndex = 0;
+
+            knownWords = [];
+            unknownWords = [];
+
+            isFlipped = false;
+            isReviewMode = false;
+
+            gameScreen.style.display = "block";
+            resultScreen.classList.remove("show");
+
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (error) {}
+
+            saveProgress();
+
+            showCard();
+
+        }
+
+
+        // =====================================
+        // 16. INITIALIZE GAME
+        //     ถ้ามีความคืบหน้าที่เซฟไว้ ให้เล่นต่อจากเดิม
+        // =====================================
+
+        if (loadProgress()) {
+
+            showCard();
+
+        } else {
+
+            startGame();
+
+        }
+
+    </script>
+
+    <!-- ระบบธีมเดิมของ WordWise -->
+    <script src="index.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WordWise - UNIT 2 Vocabulary</title>
+
+    <link rel="stylesheet" href="Index.css">
+
+    <style>
+        /* =====================================
+           1. PAGE
+        ===================================== */
+
+        .vocab-page {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .back-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title h2 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .page-title p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* =====================================
+           2. VOCABULARY LIST
+        ===================================== */
+
+        .vocab-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .vocab-item {
+            display: grid;
+            grid-template-columns: 40px minmax(130px, 1fr) 2fr;
+            align-items: center;
+            gap: 16px;
+
+            padding: 16px 20px;
+
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+            border-radius: 14px;
+
+            box-shadow: var(--shadow);
+
+            transition: 0.2s ease;
+        }
+
+        .vocab-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .vocab-number {
+            width: 36px;
+            height: 36px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--primary-light);
+            color: var(--primary);
+
+            border-radius: 10px;
+
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .vocab-word {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            overflow-wrap: anywhere;
+        }
+
+        .vocab-meaning {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* =====================================
+           3. RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 600px) {
+
+            .vocab-page {
+                margin: 25px auto;
+                padding: 0 16px;
+            }
+
+            .page-title h2 {
+                font-size: 24px;
+            }
+
+            .vocab-item {
+                grid-template-columns: 36px 1fr;
+                gap: 4px 12px;
+                padding: 14px 16px;
+            }
+
+            .vocab-number {
+                grid-row: span 2;
+                align-self: start;
+            }
+
+            .vocab-word {
+                font-size: 19px;
+            }
+
+            .vocab-meaning {
+                font-size: 15px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .vocab-item {
+                transition: none;
+            }
+        }
+
+        /* โลโก้กดกลับหน้าหลัก */
+        .home-logo {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .home-logo:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="home-logo">
+            <h1>WordWise</h1>
+        </a>
+    </header>
+
+    <main class="vocab-page">
+
+        <div class="page-top">
+            <a href="Vocabularyindex.html" class="back-link">
+                ← กลับไปเลือก UNIT
+            </a>
+
+            <strong>UNIT 2</strong>
+        </div>
+
+        <div class="page-title">
+            <h2>Vocabulary List</h2>
+            <p id="total-text">ศัพท์ภาษาอังกฤษ 20 คำ</p>
+        </div>
+
+        <ul class="vocab-list" id="vocab-list"></ul>
+
+    </main>
+
+    <script>
+
+        // =====================================
+        // VOCABULARY DATA
+        // (ถ้าจะทำ UNIT 2 ก๊อปไฟล์นี้ แล้วแก้ลิสต์นี้กับป้าย UNIT)
+        // =====================================
+
+const vocabulary = [
+    { word: "absolute", meanings: ["แน่นอน", "สมบูรณ์"] },
+    { word: "chaos", meanings: ["ยุ่งเหยิง", "วุ่นวาย"] },
+    { word: "conservation", meanings: ["การป้องกัน", "อนุรักษ์"] },
+    { word: "decrease", meanings: ["ลดลง"] },
+    { word: "evolve", meanings: ["วิวัฒนาการ"] },
+    { word: "entropy", meanings: ["การกระจายตัวของพลังงาน", "ความร้อน"] },
+    { word: "equilibrium", meanings: ["สมดุล"] },
+    { word: "fundamental", meanings: ["พื้นฐาน"] },
+    { word: "perpetual", meanings: ["ถาวร"] },
+    { word: "thermodynamics", meanings: ["อุณหพลศาสตร์"] },
+    { word: "diminish", meanings: ["ลดลง"] },
+    { word: "gradually", meanings: ["ค่อยๆ"] },
+    { word: "balance", meanings: ["สมดุล"] },
+    { word: "endure", meanings: ["อดทน"] },
+    { word: "utmost", meanings: ["สูงสุด"] },
+    { word: "preserving", meanings: ["การเก็บรักษา"] },
+    { word: "disorder", meanings: ["วุ่นวาย", "ผิดปกติ"] },
+    { word: "essential", meanings: ["จำเป็น"] },
+    { word: "tendency", meanings: ["แนวโน้ม"] },
+    { word: "concern", meanings: ["กังวล"] }
+];
+
+
+        // =====================================
+        // RENDER LIST
+        // =====================================
+
+        const list = document.getElementById("vocab-list");
+
+        document.getElementById("total-text").textContent =
+            `ศัพท์ภาษาอังกฤษ ${vocabulary.length} คำ`;
+
+        vocabulary.forEach((item, index) => {
+
+            const row = document.createElement("li");
+            row.className = "vocab-item";
+
+            const number = document.createElement("span");
+            number.className = "vocab-number";
+            number.textContent = index + 1;
+
+            const word = document.createElement("span");
+            word.className = "vocab-word";
+            word.textContent = item.word;
+
+            const meaning = document.createElement("span");
+            meaning.className = "vocab-meaning";
+            meaning.textContent = item.meanings.join(", ");
+
+            row.append(number, word, meaning);
+            list.appendChild(row);
+
+        });
+
+    </script>
+
+    <!-- ระบบธีมเดิมของ WordWise -->
+    <script src="index.js"></script>
+
+</body>
+</html>

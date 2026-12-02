@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WordWise - Quiz</title>
+
+    <link rel="stylesheet" href="Index.css">
+
+    <!-- CSS เฉพาะหน้าสำหรับเลือก UNIT -->
+    <style>
+
+        /* ส่วนหัวของหน้า */
+        .page-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-heading h2 {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        /* พื้นที่แสดง UNIT */
+        .unit-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        /* การ์ด UNIT */
+        .unit-card {
+            min-height: 190px;
+            padding: 25px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+
+            box-shadow: var(--shadow);
+
+            text-decoration: none;
+            color: var(--text);
+
+            transition: 0.25s ease;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: #b8ceff;
+        }
+
+        .unit-number {
+            width: 55px;
+            height: 55px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--primary-light);
+            color: var(--primary);
+
+            border-radius: 15px;
+
+            font-size: 22px;
+            font-weight: 700;
+
+            margin-bottom: 15px;
+        }
+
+        .unit-card h3 {
+            font-size: 21px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .unit-card p {
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        .unit-status {
+            margin-top: 15px;
+            padding: 5px 14px;
+
+            background: #eaf1ff;
+            color: #155eef;
+
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* UNIT ที่ยังไม่เปิดให้เล่น */
+        .unit-locked {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        /* โลโก้กดกลับหน้าหลัก */
+        .home-logo {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .home-logo:hover {
+            opacity: 0.85;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .unit-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .page-heading h2 {
+                font-size: 25px;
+            }
+
+            .unit-container {
+                grid-template-columns: 1fr;
+            }
+
+            .unit-card {
+                min-height: 165px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ส่วนหัว -->
+    <header>
+        <a href="index.html" class="home-logo">
+            <h1>WordWise</h1>
+        </a>
+    </header>
+
+
+    <!-- ส่วนเลือก UNIT -->
+    <section>
+
+        <div class="page-heading">
+
+            <h2>Quiz</h2>
+
+            <p>
+                เลือก UNIT ที่ต้องการทดสอบ
+            </p>
+
+        </div>
+
+
+        <article class="unit-container">
+
+            <!-- UNIT 1 -->
+            <a href="Quiz.html" class="unit-card">
+
+                <div class="unit-number">
+                    01
+                </div>
+
+                <h3>UNIT 1</h3>
+
+                <p>Vocabulary Quiz</p>
+
+                <span class="unit-status">
+                    พร้อมทำ
+                </span>
+
+            </a>
+
+
+            <!-- UNIT 2 -->
+            <a href="Quiz2.html" class="unit-card">
+                <div class="unit-number">
+                    02
+                </div>
+
+                <h3>UNIT 2</h3>
+
+                <p>Vocabulary Quiz</p>
+
+                <span class="unit-status">
+                    พร้อมทำ
+                </span>
+            </a>
+           
+
+
+            <!-- UNIT 3 -->
+            <a href="Quiz3.html" class="unit-card">
+                <div class="unit-number">
+                    03
+                </div>
+
+                <h3>UNIT 3</h3>
+
+                <p>Vocabulary Quiz</p>
+
+                <span class="unit-status">
+                    พร้อมทำ
+                </span>
+            </a>
+            
+
+
+            <!-- UNIT 4 -->
+            <a href="Quiz4.html" class="unit-card">
+
+                <div class="unit-number">
+                    04
+                </div>
+
+                <h3>UNIT 4</h3>
+
+                <p>Vocabulary Quiz</p>
+
+                <span class="unit-status">
+                    พร้อมทำ
+                </span>
+
+            </a>
+
+
+            <!-- UNIT 5 -->
+            <a href="Quiz5.html" class="unit-card">
+
+                <div class="unit-number">
+                    05
+                </div>
+
+                <h3>UNIT 5</h3>
+
+                <p>Vocabulary Quiz</p>
+
+                <span class="unit-status">
+                    พร้อมทำ
+                </span>
+
+            </a>
+
+
+            <!-- UNIT 6 -->
+            <div class="unit-card unit-locked">
+
+                <div class="unit-number">
+                    06
+                </div>
+
+                <h3>UNIT 6</h3>
+
+                <p>Coming Soon</p>
+
+                <span class="unit-status">
+                    ยังไม่เปิดใช้งาน
+                </span>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- JavaScript เดิมของ WordWise -->
+    <script src="index.js"></script>
+
+</body>
+
+</html>
