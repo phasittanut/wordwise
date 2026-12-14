@@ -2,7 +2,14 @@
    WORDWISE - JAVASCRIPT
    Version 1.0
 ========================================= */
- 
+(function () {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://gc.zgo.at/count.js";
+    s.dataset.goatcounter = "https://best555.goatcounter.com/count";
+    document.head.appendChild(s);
+})();
+
 document.addEventListener("DOMContentLoaded", () => {
  
     // 1. PAGE LOADING ANIMATION
